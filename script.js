@@ -1,8 +1,12 @@
 
 const answers = {};
 
-function setAnswer(field, value) {
+function setAnswer(field, value, btn) {
   answers[field] = value;
+  const group = btn.parentNode;
+  const buttons = group.querySelectorAll("button");
+  buttons.forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
   evaluate();
 }
 
@@ -25,12 +29,12 @@ function evaluate() {
       insurance === "yes" &&
       duration === "over6") {
     document.getElementById("resultBox").innerText =
-      "✅ 청년일자리도약장려금 요건을 충족할 가능성이 있습니다. 기업이 신청 시 최대 1,200만원까지 인건비 지원이 가능합니다.";
+      "✅ 해당 청년은 제도 요건을 충족할 가능성이 높습니다. 기업이 신청하면 최대 1,200만원의 인건비 지원을 받을 수 있습니다.";
   } else if (company === "large") {
     document.getElementById("resultBox").innerText =
-      "❌ 대기업은 해당 제도의 지원 대상이 아닙니다.";
+      "❌ 대기업은 청년일자리도약장려금의 지원 대상이 아닙니다.";
   } else {
     document.getElementById("resultBox").innerText =
-      "⚠️ 현재 조건으로는 해당 제도 대상이 아닐 수 있습니다. 상세 조건은 고용센터에 문의하세요.";
+      "⚠️ 조건 일부가 부족하여 지원 대상이 아닐 수 있습니다. 기업 및 고용노동부에 문의하세요.";
   }
 }
